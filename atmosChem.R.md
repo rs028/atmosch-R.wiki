@@ -4,7 +4,9 @@ Example:
                           P=c(101300,101325,101325,101350,101350))
     data.out <- fAirND(data.in$T, data.in$P)
 
-    
+Results:
+
+    data.out:    
              M           O2           N2
     2.668047e+19 5.602899e+18 2.081077e+19
     2.668706e+19 5.604282e+18 2.081591e+19
