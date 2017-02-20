@@ -1,6 +1,6 @@
 Welcome to the atmosch-R wiki!
 
-* [atmosChem.R]
+* [[atmosChem.R]]
 * atmosPhys.R
 * convertUnits.R
 * fileUtils.R
