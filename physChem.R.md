@@ -1,1 +1,31 @@
 Example:
+
+    data.df <- data.frame(Temp=c(275,275,280,290,290),
+                          Press=c(101300,101325,101325,101350,101350),
+                          Vol=c(1e3,1.5e3,1.5e3,2e3,2e3))
+
+    out1 <- fGasLaw(data.df$Temp, 1e3, "?", data.df$Temp)
+
+Example:
+
+    % 9.65D-20*TEMP@2.58*EXP(-1082/TEMP) : OH + CH4 = CH3O2 ;
+    % 9.60D-12*EXP(-1350/TEMP) : CL + CH4 = CH3O2 ;
+    % 1.52D-17*TEMP@2*EXP(-498/TEMP) : OH + C2H6 = C2H5O2 ;
+    % 8.10D-11*EXP(-95/TEMP) : CL + C2H6 = C2H5O2 ;
+
+    reac.df <- data.frame(A=c(9.60e-12,8.10e-11), B=c(-1350,-95))
+    out1 <- fKBi(reac.df$A, reac.df$B, 290)
+
+    reac.df <- data.frame(A=c(9.65e-20,1.52e-17), T=c(1,1), N=c(2.58,2), B=c(-1082,-498))
+    out2 <- fKBix(reac.df$A, reac.df$T, reac.df$N, reac.df$B, 290)
+
+    % KMT15 : C2H4 + OH = HOCH2CH2O2 ;
+    % KMT16 : OH + C3H6 = HYPROPO2 ;
+
+    reac.df <- data.frame()
+
+Example:
+
+    out1 <- fLifeT(k.gas, c.gas)
+    out2 <- fLifeT(k.gas, c.gas)
+    out3 <- fLifeT(k.gas, c.gas)
