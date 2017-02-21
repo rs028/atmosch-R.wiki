@@ -1,4 +1,8 @@
-Example: get Boltzmann constant and Chlorine data
+Example: Boltzmann constant
 
-    out1 <- fConstant("kB")
-    out2 <- fPeriodic("Cl")
+    df1 <- fConstant("kB") 
+
+Example: Chlorine data
+
+    df1 <- fPeriodic("Cl")
+    df2 <- fPeriodic("Cl")["Atomic.W"]
