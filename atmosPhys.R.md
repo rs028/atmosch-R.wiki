@@ -4,9 +4,9 @@
 
 Example:
 
-    out1 <- fHumid(data.df$RH, "RH", "PPM", data.df$Temp)
+    out1 <- fHumid(data.df$RH, "RH", "AH", data.df$Temp)
     > out1
-    3113.438  4503.420  6404.844 14410.086 14410.086
+    2.477941  3.579247  4.990123 10.754456 10.754456
 
 Example:
 
