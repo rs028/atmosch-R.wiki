@@ -1,10 +1,17 @@
-Example:
-
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350),
-                          Vol=c(1e3,1.5e3,1.5e3,2e3,2e3))
+                          Vol=c(20,30,30,10,10))
 
-    out1 <- fGasLaw(data.df$Temp, 1e3, "?", data.df$Temp)
+Example:
+
+    out1 <- fGasLaw(data.df$Press, data.df$Vol, "?", data.df$Temp)
+    > out1
+    n.Mole
+    886.0793
+    1329.4470
+    1305.7068
+    420.3312
+    420.3312
 
 Example:
 
