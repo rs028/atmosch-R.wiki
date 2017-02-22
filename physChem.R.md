@@ -10,41 +10,32 @@ Example: calculate number of moles of a gas
 
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K
 
-% 9.60D-12*EXP(-1350/TEMP) : CL + CH4 = CH3O2 ;  
-% 8.10D-11*EXP(-95/TEMP)   : CL + C2H6 = C2H5O2 ;
+CL + CH4 = CH3 + HCl    :  6.60D-12*EXP(-1240/TEMP)    
+CL + C2H6 = C2H5 + HCl  :  8.30D-11*EXP(-100/TEMP)
 
-    data.df <- data.frame(A=c(9.6e-12,8.1e-11), B=c(-1350,-95))
+    data.df <- data.frame(A=c(6.60e-12,8.30e-11), B=c(-1240,-100))
     df1 <- fKBi(data.df$A, data.df$B, 285)
 
-Example: calculate the rate coefficients of the reactions of OH with methane and ethane at 285 K
-
-% 9.65D-20*TEMP@2.58*EXP(-1082/TEMP) : OH + CH4 = CH3O2 ;  
-% 1.52D-17*TEMP@2*EXP(-498/TEMP) : OH + C2H6 = C2H5O2 ;
-
-    data.df <- data.frame(A=c(9.65e-20,1.52e-17), T=c(1,1), N=c(2.58,2), B=c(-1082,-498))
-    df1 <- fKBix(data.df$A, data.df$T, data.df$N, data.df$B, 285)
-
-Example: calculate rate coefficients of the reactions of OH with ethylene and acetylene at 285 K
+Example: calculate rate coefficients of the reactions of OH with ethene and propene at 285 K
 
 OH + C2H4 + M = C2H4OH + M  
 K(zero) = 8.6D-29*(TEMP/300)@-3.1 * [M]  
 K(inf) = 9.0D-12*(TEMP/300)@-0.85  
 Fc = 0.48
 
-OH + C2H2 + M = C2H2OH + M  
-K(zero) = 5.0D-30*(TEMP/300)@-1.5 * [M]  
-K(inf) = 1.0D-12  
-Fc = 0.37
+OH + C3H6 + M = C3H6OH + M  
+K(zero) = 8.0D-27*(TEMP/300)@-3.5 * [M]  
+K(inf) = 3.0D-11*(TEMP/300)@-1.0
+Fc = 0.50
 
-
-    k_zero <- fKBix(c(8.6e-29, 5.0e-30), c(300, 300), c(-3.1, -1.5), c(0, 0), 285)
-    k_inf <- fKBix(c(9.0e-12, 1.0e-12), c(300, 1), c(-0.85, 0), c(0, 0), 285)
-    f_c <- c(0.48, 0.37)
+    k_zero <- fKBix(c(8.6e-29,8.0e-27), c(300,300), c(-3.1,-3.5), c(0,0), 285)
+    k_inf <- fKBix(c(9.0e-12,3.0e-11), c(300,300), c(-0.85,-1.0), c(0,0), 285)
+    f_c <- c(0.48,0.50)
     kmt <- fKTer(k_zero, k_inf, f_c, 285, 101300, "iupac")
 
-Example: calculate lifetime
+Example: calculate lifetime of acetylene
 
-    ka <- fKTer(fKBix(5e-30,300,-1.5,0,285), 1e-12, fAirND(285,101325)$M, 0.37, "iupac")
+    ka <- fKTer(fKBix(5.0e-30,300,-1.5,0,285), c(1e-12,1e-12), 0.37, 285, 101300, "iupac")
 
     df1 <- fLifeT(ka[1], 1e10)
     df2 <- fLifeT(1e-5, 1)
