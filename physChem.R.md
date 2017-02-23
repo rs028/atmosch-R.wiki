@@ -45,4 +45,4 @@ Example: calculate lifetime of Cl2 to photolysis
 
     df1 <- fLifeT(3.0e-3, 1)
 
-Kinetic data taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry] (www.atmos-chem-phys.net/6/3625/2006/)
+**N.B.**: kinetic data taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry] (http://www.atmos-chem-phys.net/6/3625/2006/)
