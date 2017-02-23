@@ -1,10 +1,10 @@
-Example: calculate number of moles of a gas
+Example: calculate volume of a gas (m3)
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350),
-                          Vol=c(20,30,30,10,10))
+                          Mol=c(2,3,3,1,1))
 
-    df1 <- fGasLaw(data.df$Press, data.df$Vol, "?", data.df$Temp)
+    df1 <- fGasLaw(data.df$Press, "?", data.df$Mol, data.df$Temp)
 
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K
 
