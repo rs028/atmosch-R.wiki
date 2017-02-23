@@ -35,7 +35,9 @@ Fc = 0.50
 
     kmt <- fKTer(k_zero, k_inf, f_c, 285, 101300, "iupac")
 
-Example: calculate lifetime of acetylene to reaction with OH ([OH] = 1e7 molecule cm-3) at 285 K
+Example: calculate lifetime of acetylene to reaction with OH at 285 K
+
+[OH] = 1e7 molecule cm-3
 
     kmt <- fKTer(fKBix(5.0e-30,300,-1.5,0,285), c(1e-12,1e-12), 0.37, 285, 101300, "iupac")
 
