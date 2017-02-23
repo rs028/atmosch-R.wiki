@@ -6,10 +6,6 @@ Example: calculate number of moles of a gas
 
     df1 <- fGasLaw(data.df$Press, data.df$Vol, "?", data.df$Temp)
 
-***
-
-Kinetic data taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry] (www.atmos-chem-phys.net/6/3625/2006/)
-
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K
 
 CL + CH4 -> CH3 + HCl
@@ -36,13 +32,17 @@ Fc = 0.50
     k_zero <- fKBix(c(8.6e-29,8.0e-27), c(300,300), c(-3.1,-3.5), c(0,0), 285)
     k_inf <- fKBix(c(9.0e-12,3.0e-11), c(300,300), c(-0.85,-1.0), c(0,0), 285)
     f_c <- c(0.48,0.50)
+
     kmt <- fKTer(k_zero, k_inf, f_c, 285, 101300, "iupac")
 
 Example: calculate lifetime of acetylene to reaction with OH ([OH] = 1e7 molecule cm-3) at 285 K
 
     kmt <- fKTer(fKBix(5.0e-30,300,-1.5,0,285), c(1e-12,1e-12), 0.37, 285, 101300, "iupac")
+
     df1 <- fLifeT(kmt[1], 1.0e7)
 
 Example: calculate lifetime of Cl2 to photolysis
 
     df1 <- fLifeT(3.0e-3, 1)
+
+Kinetic data taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry] (www.atmos-chem-phys.net/6/3625/2006/)
