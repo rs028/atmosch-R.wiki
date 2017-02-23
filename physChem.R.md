@@ -8,10 +8,10 @@ Example: calculate number of moles of a gas
 
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K
 
-CL + CH4 -> CH3 + HCl
-K = 6.60E-12 * EXP(-1240/TEMP)    
+CL + CH4 -> CH3 + HCl  
+K = 6.60E-12 * EXP(-1240/TEMP)
 
-CL + C2H6 -> C2H5 + HCl
+CL + C2H6 -> C2H5 + HCl  
 K = 8.30E-11 * EXP(-100/TEMP)
 
     data.df <- data.frame(A=c(6.60e-12,8.30e-11), B=c(-1240,-100))
@@ -35,9 +35,7 @@ Fc = 0.50
 
     kmt <- fKTer(k_zero, k_inf, f_c, 285, 101300, "iupac")
 
-Example: calculate lifetime of acetylene to reaction with OH at 285 K
-
-[OH] = 1e7 molecule cm-3
+Example: calculate lifetime of acetylene to reaction with OH at 285 K ([OH] = 1e7 molecule cm-3)
 
     kmt <- fKTer(fKBix(5.0e-30,300,-1.5,0,285), c(1e-12,1e-12), 0.37, 285, 101300, "iupac")
 
