@@ -14,3 +14,9 @@ Example:
            "01-07-15 12:00","01-08-15 12:00","01-09-15 12:00",
            "01-10-15 12:00","01-11-15 12:00","01-12-15 12:00")
   dt <- fChronStr(dts, "d-m-y h:m")
+
+
+declination
+  ## - summer solstice = +0.41 rad
+  ## - winter solstice = -0.41 rad
+  ## - spring and autumn equinoxes = 0 rad
