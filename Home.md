@@ -5,6 +5,7 @@ Welcome to the atmosch-R wiki!
 * [[convertUnits.R]]
 * [[fileUtils.R]]
 * [[massSpec.R]]
+* [[modelMCM.R]]
 * [[physChem.R]]
 * [[processData.R]]
 * [[referenceData.R]]
