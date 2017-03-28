@@ -15,6 +15,7 @@ CL + C2H6 -> C2H5 + HCl
 K = 8.30E-11 * EXP(-100/TEMP)
 
     data.df <- data.frame(A=c(6.60e-12,8.30e-11), B=c(-1240,-100))
+
     df1 <- fKBi(data.df$A, data.df$B, 285)
 
 Example: calculate rate coefficients of the reactions of OH with ethene and propene at 285 K.
