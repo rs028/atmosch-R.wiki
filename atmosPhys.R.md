@@ -15,6 +15,7 @@ By convention latitude North is positive and latitude South is negative, longitu
                 "01-04-15 12:00","01-05-15 12:00","01-06-15 12:00",
                 "01-07-15 12:00","01-08-15 12:00","01-09-15 12:00",
                 "01-10-15 12:00","01-11-15 12:00","01-12-15 12:00")
+
     dt.chr <- fChronStr(dt.str, "d-m-y h:m")
     df1 <- fSolar(45, -15, dt.chr)
 
