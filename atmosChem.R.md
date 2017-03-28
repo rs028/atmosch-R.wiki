@@ -1,4 +1,4 @@
-Example: calculate air number density
+Example: calculate air number density.
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350))
