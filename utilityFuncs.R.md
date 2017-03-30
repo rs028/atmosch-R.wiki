@@ -1,6 +1,12 @@
-Example: 
+Example: return the name of a variable in a data.frame.
 
-    fVarName(var.dat)
+    data.df <- data.frame(Temp=c(275,275,280,290,290),
+                          Press=c(101300,101325,101325,101350,101350))
+
+    fVarName(data.df$Temp)
+    fVarName(data.df["Temp"])
+    fVarName(data.df[1])
+    fVarName(data.df[,1])      # currently does not work see issue #1
 
 Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/index.html) format and find the point in a timeseries immediately before a given date/time.
 
