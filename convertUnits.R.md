@@ -6,17 +6,17 @@ Example: convert temperature and pressure data.
     df1 <- fConvTemp(data.df$Temp, "K", "C")
     df2 <- fConvPress(data.df$Press, "Pa", "mbar")
 
-Example:  convert concentrations from ppb to molecule cm-3.
+Example:  convert concentrations from ppb to molecule cm-3 and vice-versa.
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350),
                           CONC1=c(1,2,2,3,3),
                           CONC2=c(1,1,2,2,3))
 
-    df1 <- fConcGas(data.df[,3:4], "ppb", "ND", data.df$Temp, data.df$Press)
-    df2 <- fConcGas(data.df[,3:4], "ppb", "ND", 290, 101350)
+    df1 <- fConcGas(data.df[c("CONC1","CONC2")], "ppb", "ND", data.df["Temp"], data.df["Press"])
+    df2 <- fConcGas(2.2e12, "ppb", "ND", 290, 101350)
 
-Example: convert concentrations from mole m-3 to microgram m-3.
+Example: convert concentrations from mole m-3 to microgram m-3 in gas-phase and in aqueous-phase.
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350),
@@ -26,4 +26,4 @@ Example: convert concentrations from mole m-3 to microgram m-3.
     mass.df <- c(18,23,46)
 
     df1 <- fConcGas(data.df[,3:5], "MD", "UG", data.df$Temp, data.df$Press, mass.df)
-    df2 <- fConcGas(data.df[,3:5], "MD", "UG", data.df$Temp, 101325, 46)
+    df2 <- fConcAq(data.df[,3:5], "MD", "UG", mass.df)
