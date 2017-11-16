@@ -8,6 +8,8 @@ Example: return the name of a variable in a data.frame.
     fVarName(data.df[1])
     fVarName(data.df[,1])      # currently does not work see issue #1
 
+***
+
 Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/index.html) format and find the point in a timeseries immediately before a given date/time.
 
     data.df  <- data.frame(Time=c("02.06.15 10:05:00","02.06.15 10:05:30","02.06.15 10:06:00",
@@ -18,3 +20,5 @@ Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/i
     data.df$Datetime <- fChronStr(data.df$Time, "d.m.y h:m:s")
 
     a1 <- fFindIdx(data.df$Datetime, "LE", chron("06/02/15", "10:07:15", format=c("m/d/y","h:m:s")))
+
+***
