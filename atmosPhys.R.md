@@ -7,6 +7,8 @@ Example: convert relative humidity data.
     df1 <- fHumid(data.df$RH, "RH", "AH", data.df$Temp)
     df2 <- fHumid(data.df$RH, "RH", "PPM", data.df$Temp, data.df$Press)
 
+***
+
 Example: calculate the angles (in radians) between Sun and Earth at 45N, 15W between March and November 2010 (hourly).
 
     dt.chr <- seq(chron("03/15/10","00:00:00"), chron("10/15/10","00:00:00"), 60/1440)
