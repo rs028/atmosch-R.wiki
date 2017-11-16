@@ -1,3 +1,5 @@
+**fHumid()**
+
 Example: convert relative humidity data.
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
@@ -8,6 +10,8 @@ Example: convert relative humidity data.
     df2 <- fHumid(data.df$RH, "RH", "PPM", data.df$Temp, data.df$Press)
 
 ***
+
+**fSolar()**
 
 Example: calculate the angles (in radians) between Sun and Earth at 45N, 15W between March and November 2010 (hourly).
 
