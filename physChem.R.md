@@ -1,3 +1,5 @@
+**fGasLaw()**
+
 Example: calculate volume of a gas (in m3).
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
@@ -6,7 +8,7 @@ Example: calculate volume of a gas (in m3).
 
     df1 <- fGasLaw(data.df$Press, "?", data.df$Mol, data.df$Temp)
 
-***
+**fKBi()**
 
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K.
 
@@ -20,7 +22,7 @@ K = 8.30E-11 * EXP(-100/TEMP)
 
     df1 <- fKBi(data.df$A, data.df$B, 285)
 
-***
+**fKBix()** and **fKTer()**
 
 Example: calculate rate coefficients of the reactions of OH with ethene and propene at 285 K.
 
@@ -40,7 +42,7 @@ Fc = 0.50
 
     kmt <- fKTer(k_zero, k_inf, f_c, 285, 101300, "iupac")
 
-***
+**fKTer()** and **fLifeT()**
 
 Example: calculate lifetime of acetylene to reaction with OH at 285 K ([OH] = 1e7 molecule cm-3).
 
@@ -48,12 +50,12 @@ Example: calculate lifetime of acetylene to reaction with OH at 285 K ([OH] = 1e
 
     df1 <- fLifeT(kmt[1], 1.0e7)
 
-***
+**fLifeT()**
 
 Example: calculate lifetime of Cl2 to photolysis.
 
     df1 <- fLifeT(3.0e-3, 1)
 
-**N.B.**: kinetic data taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry](http://www.atmos-chem-phys.net/6/3625/2006/).
-
 ***
+
+The kinetic data used in these examples are taken from the [IUPAC Gas Kinetic Data Evaluation for Atmospheric Chemistry](http://www.atmos-chem-phys.net/6/3625/2006/).
