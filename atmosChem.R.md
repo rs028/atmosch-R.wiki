@@ -7,5 +7,3 @@ Example: calculate air number density (in molecule cm-3).
 
     df1 <- fAirND(data.df$Temp, data.df$Press)
     df2 <- fAirND(data.df$Temp, 101325)
-
-***
