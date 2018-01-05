@@ -8,19 +8,17 @@ Note that the naming convention for `atmosch-R` is: lowercase _f_ followed by a 
     fListWS("atmosch")   # list only atmosch-R objects
     fCLearWS()           # delete all objects, except atmosch-R
 
-**fVarName()**
+**fMergeDF()**
 
-Example: return the name of a variable in a data.frame.
+Example: merge three sets of data using the time variable (in seconds).
 
-    data.df <- data.frame(Temp=c(275,275,280,290,290),
-                          Press=c(101300,101325,101325,101350,101350))
+    df1 <- data.frame(SEC=c(1,2,3,4,5,6), CONC=c(20,20,30,40,25,60))
+    df2 <- data.frame(SEC=c(1,2,3,4,5,6), CONC=c(30,50,65,30,30,15))
+    df3 <- data.frame(SEC=c(3,5,6), CONC=c(80,75,45))
 
-    fVarName(data.df$Temp)
-    fVarName(data.df["Temp"])
-    fVarName(data.df[1])
-    fVarName(data.df[,1])      # NOTE: currently does not work, see issue #1
+    data.df <- fMergeDF(list(df1, df2, df3), "SEC", TRUE, list("_1","_2","_3"))
 
-**fChronStr()** and **fFindIdx()**
+**fFindIdx()** and **fChronStr()**
 
 Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/index.html) format and find the point in a timeseries immediately before a given date/time.
 
@@ -32,3 +30,17 @@ Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/i
     data.df$Datetime <- fChronStr(data.df$Time, "d.m.y h:m:s")
 
     a1 <- fFindIdx(data.df$Datetime, "LE", chron("06/02/15", "10:07:15", format=c("m/d/y","h:m:s")))
+
+**fVarName()**
+
+Example: return the name of a variable in a data.frame.
+
+    data.df <- data.frame(Temp=c(275,275,280,290,290),
+                          Press=c(101300,101325,101325,101350,101350))
+
+    fVarName(data.df$Temp)
+    fVarName(data.df["Temp"])
+    fVarName(data.df[1])
+    fVarName(data.df[,1])      # currently does not work (*)
+
+(*) see issue [#1](/rs028/atmosch-R/issues/1)
