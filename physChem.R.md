@@ -1,6 +1,6 @@
 **fGasLaw()**
 
-Example: calculate volume of a gas (in m3).
+Example: calculate volume of an ideal gas (in m3).
 
     data.df <- data.frame(Temp=c(275,275,280,290,290),
                           Press=c(101300,101325,101325,101350,101350),
@@ -13,10 +13,10 @@ Example: calculate volume of a gas (in m3).
 Example: calculate the rate coefficients of the reactions of Cl with methane and ethane at 285 K.
 
 CL + CH4 -> CH3 + HCl  
-K = 6.60E-12 * EXP(-1240/TEMP)
+K1 = 6.60E-12 * EXP(-1240/TEMP)
 
 CL + C2H6 -> C2H5 + HCl  
-K = 8.30E-11 * EXP(-100/TEMP)
+K2 = 8.30E-11 * EXP(-100/TEMP)
 
     data.df <- data.frame(A=c(6.60e-12,8.30e-11), B=c(-1240,-100))
 
@@ -27,13 +27,13 @@ K = 8.30E-11 * EXP(-100/TEMP)
 Example: calculate rate coefficients of the reactions of OH with ethene and propene at 285 K.
 
 OH + C2H4 + M -> C2H4OH + M  
-K(zero) = 8.6E-29 * (TEMP/300)@-3.1 * [M]  
-K(inf) = 9.0E-12 * (TEMP/300)@-0.85  
+K1(zero) = 8.6E-29 * (TEMP/300)@-3.1 * [M]  
+K1(inf) = 9.0E-12 * (TEMP/300)@-0.85  
 Fc = 0.48
 
 OH + C3H6 + M -> C3H6OH + M  
-K(zero) = 8.0E-27 * (TEMP/300)@-3.5 * [M]  
-K(inf) = 3.0E-11 * (TEMP/300)@-1.0
+K2(zero) = 8.0E-27 * (TEMP/300)@-3.5 * [M]  
+K2(inf) = 3.0E-11 * (TEMP/300)@-1.0
 Fc = 0.50
 
     k_zero <- fKBix(c(8.6e-29,8.0e-27), c(300,300), c(-3.1,-3.5), c(0,0), 285)
