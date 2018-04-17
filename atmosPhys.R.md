@@ -13,8 +13,9 @@ Example: convert relative humidity data.
 
 Example: calculate the angles (in radians) between Sun and Earth at 45N, 15W between March and November 2010 (hourly).
 
-    dt.chr <- seq(chron("03/15/10","00:00:00"), chron("10/15/10","00:00:00"), 60/1440)
-    df1 <- fSolar(45, -15, dt.chr)
+    chron.df <- seq(chron("03/15/10","00:00:00"), chron("10/15/10","00:00:00"), 60/1440)
+
+    df1 <- fSolar(45, -15, chron.df)
 
 The sun declination is the angle between the Sun and Earth's equatorial plane. In the northern hemisphere it is +0.41 rad at the summer solstice, -0.41 rad at winter solstice, 0 rad at the spring and autumn equinoxes.
 
