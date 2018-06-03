@@ -4,9 +4,9 @@ Example: list objects (variables/functions) and clear workspace.
 
 Note that the naming convention for `atmosch-R` is: lowercase _f_ followed by a capital letter (functions) and lowercase _f_ followed by a dot (variables). Therefore any variable or functions with similar name may be listed as part of `atmosch-R`.
 
-    fListWS()            # list all objects, except atmosch-R
+    fListWS()            # list all objects, except atmosch-R objects
     fListWS("atmosch")   # list only atmosch-R objects
-    fCLearWS()           # delete all objects, except atmosch-R
+    fCLearWS()           # delete all objects, except atmosch-R objects
 
 **fMergeDF()**
 
