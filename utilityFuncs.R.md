@@ -20,7 +20,7 @@ Example: merge three sets of data using the time variable (in seconds).
 
 **fFindIdx()** and **fChronStr()**
 
-Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/index.html) format and find the point in a timeseries immediately before a given date/time.
+Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/index.html) format and find the point in a timeseries immediately before a given date/time (06/02/15 10:07:15).
 
     data.df  <- data.frame(Time=c("02.06.15 10:05:00","02.06.15 10:05:30","02.06.15 10:06:00",
                                   "02.06.15 10:06:30","02.06.15 10:07:00","02.06.15 10:07:30",
