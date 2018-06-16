@@ -6,7 +6,7 @@ Note that the naming convention for `atmosch-R` is: lowercase _f_ followed by a 
 
     fListWS()            # list all objects, except atmosch-R objects
     fListWS("atmosch")   # list only atmosch-R objects
-    fCLearWS()           # delete all objects, except atmosch-R objects
+    fClearWS()           # delete all objects, except atmosch-R objects
 
 **fMergeDF()**
 
