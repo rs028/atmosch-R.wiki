@@ -1,11 +1,13 @@
 **fConstant()**
 
-Example: extract the Boltzmann constant.
+Example: get the Boltzmann constant.
 
     df1 <- fConstant("kB")
+    df1 <- fConstant("kB")$Value
 
 **fPeriodic()**
 
-Example: extract Chlorine elemental data.
+Example: get Chlorine elemental data.
 
     df1 <- fPeriodic("Cl")
+    df1 <- fPeriodic("Cl")$Atomic.W
