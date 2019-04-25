@@ -33,14 +33,15 @@ Example: convert time to [chron](https://cran.r-project.org/web/packages/chron/i
 
 **fVarName()**
 
-Example: return the name of a variable in a data.frame.
+Example: return a string with the name of a variable in a data.frame.
 
-    data.df <- data.frame(Temp=c(275,275,280,290,290),
-                          Press=c(101300,101325,101325,101350,101350))
+    data.df <- data.frame(Temp = c(298,300,302),
+                          Press = c(101300,101400,101500),
+                          H2O = c(1e19,2e19,3e19)))
 
-    fVarName(data.df$Temp)
-    fVarName(data.df["Temp"])
-    fVarName(data.df[1])
-    fVarName(data.df[,1])      # currently does not work (*)
+    str1 <- fVarName(data.df$Temp)
+    str2 <- fVarName(data.df["Temp"])
+    str3 <- fVarName(data.df[1])
+    str4 <- fVarName(data.df[,1])     # currently does not work (*)
 
 (*) see issue [#1](/rs028/atmosch-R/issues/1)
