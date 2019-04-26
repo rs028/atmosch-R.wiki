@@ -1,12 +1,31 @@
-**fConvTemp()** and **fConvPress()**
+**fConvTemp()**, **fConvPress()**
 
-Example: convert temperature and pressure data.
+Example: convert temperatures and pressures.
 
-    data.df <- data.frame(Temp=c(275,275,280,290,290),
-                          Press=c(101300,101325,101325,101350,101350))
+    data.df <- data.frame(Temp = c(298,300,302),
+                          Press = c(101300,101400,101500))
 
     df1 <- fConvTemp(data.df$Temp, "K", "C")
-    df2 <- fConvPress(data.df$Press, "Pa", "mbar")
+    df2 <- fConvTemp(300, "K", "C")
+
+    df3 <- fConvPress(data.df$Press, "Pa", "mbar")
+    df4 <- fConvPress(101400, "Pa", "mbar")
+
+**fConvAngle()**, **fConvTime()**
+
+Example: convert angles and times.
+
+    df1 <- fConvAngle(33, "deg", "rad")
+    df2 <- fConvTime(c(4,5,6), "day", "min")
+
+**fConvSI**
+
+Example: convert multiples and fractions.
+
+    df1 <- fConvSI(1.2e-4, "K", "c")     # convert Kilo(grams/meters/etc...) to centi(grams/meters/etc...)
+    df2 <- fConvSI(1.2e+2, "-", "u")     # convert grams/meters/etc... to micro(grams/meters/etc...)
+
+***
 
 **fConcGas()**
 
